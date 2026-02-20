@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - College Mart</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animate on Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body class="bg-light">
+
+    <!-- Dynamic Background Elements -->
+    <div class="background-shapes">
+        <div class="shape shape-3" style="opacity: 0.1"></div>
+        <div class="shape shape-1" style="opacity: 0.1"></div>
+    </div>
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="container-fluid position-relative z-index-2">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse" data-aos="fade-right">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="dashboard.html">
+                                <i class="fas fa-home me-2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="manage-products.html">
+                                <i class="fas fa-box-open me-2"></i> My Products
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+        </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4" data-aos="fade-up" data-aos-delay="100">
+            <div
+                class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
+                <h1 class="h2 fw-bold">Seller Dashboard <span id="seller-role-badge"></span></h1>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-12 col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="card shadow-md border-0 h-100 rounded-4 bg-glass shadow-hover transition-transform">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="text-muted mb-2 text-uppercase fw-semibold" style="letter-spacing: 1px;">
+                                        My Products Active</h6>
+                                    <h3 class="mb-0 fw-bold text-primary" id="stat-products">0</h3>
+                                </div>
+                                <div class="bg-primary text-white p-3 rounded-circle shadow-sm"
+                                    style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-box fs-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="card shadow-md border-0 h-100 rounded-4 bg-glass shadow-hover transition-transform">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="text-muted mb-2 text-uppercase fw-semibold" style="letter-spacing: 1px;">
+                                        Orders for My Products</h6>
+                                    <h3 class="mb-0 fw-bold text-success" id="stat-orders">0</h3>
+                                </div>
+                                <div class="bg-success text-white p-3 rounded-circle shadow-sm"
+                                    style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-shopping-cart fs-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-md border-0 rounded-4 bg-glass mb-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-4">Recent Orders (Containing Your Products)</h4>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3 border-0 rounded-start">Order ID</th>
+                                    <th class="border-0">Date</th>
+                                    <th class="border-0">Customer</th>
+                                    <th class="border-0">Your Items Ordered</th>
+                                    <th class="border-0">Order Status</th>
+                                    <th class="border-0 rounded-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-orders-table">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../../js/db.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ once: true, offset: 50 });
+            auth.requireRole(['staff', 'entrepreneur']);
+            const user = auth.getCurrentUser();
+
+            const badge = document.getElementById('seller-role-badge');
+            if (user.role === 'staff') {
+                badge.className = 'badge bg-primary ms-2 fs-6 align-middle';
+                badge.textContent = 'College Store';
+            } else {
+                badge.className = 'badge bg-secondary ms-2 fs-6 align-middle';
+                badge.textContent = 'Student Entrepreneur';
+            }
+
+            const myProducts = db.getProductsBySellerId(user.id);
+            document.getElementById('stat-products').textContent = myProducts.length;
+
+            const myOrders = db.getOrdersBySellerId(user.id);
+            document.getElementById('stat-orders').textContent = myOrders.length;
+
+            const tbody = document.getElementById('recent-orders-table');
+            // Sort DESC
+            myOrders.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            if (myOrders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">No orders found for your products.</td></tr>';
+            } else {
+                myOrders.forEach(order => {
+                    const customer = db.getUserById(order.customerId);
+                    const customerName = customer ? customer.name : 'Unknown';
+
+                    // Filter items to only show the ones belonging to this seller
+                    const myItems = order.items.filter(item => item.sellerId === user.id);
+                    const itemsList = myItems.map(i => `<span class="badge bg-light text-dark border me-1 mb-1 fw-normal">${i.quantity}x ${i.name} <span class="text-muted ms-1">($${(i.price * i.quantity).toFixed(2)})</span></span>`).join('');
+
+                    const statusClass = order.status === 'Pending' ? 'bg-warning text-dark' :
+                        (order.status === 'Delivered' ? 'bg-success' : 'bg-info');
+
+                    const tr = document.createElement('tr');
+                    tr.style.transition = "all 0.3s ease";
+                    tr.innerHTML = `
+                        <td class="ps-3 fw-medium">#ORD-${order.id}</td>
+                        <td class="text-muted"><small>${new Date(order.date).toLocaleString()}</small></td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-light rounded-circle p-2 me-2 text-primary">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                ${customerName}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-wrap" style="max-width: 250px;">
+                                ${itemsList}
+                            </div>
+                        </td>
+                        <td><span class="badge ${statusClass} rounded-pill px-3 py-2" id="badge-${order.id}">${order.status}</span></td>
+                        <td>
+                            ${order.status !== 'Delivered' ?
+                            `<select class="form-select form-select-sm rounded-pill border-primary border-opacity-25 bg-white status-select" data-order-id="${order.id}">
+                                <option value="" disabled selected>Update Status</option>
+                                <option value="Processing">Processing</option>
+                                <option value="Shipped">Shipped</option>
+                                <option value="Delivered">Delivered</option>
+                            </select>` : '<span class="text-secondary fw-medium"><i class="fas fa-check-circle text-success me-1"></i> Completed</span>'}
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                // Add event listeners to selects
+                document.querySelectorAll('.status-select').forEach(select => {
+                    select.addEventListener('change', function () {
+                        const orderId = parseInt(this.getAttribute('data-order-id'));
+                        const newStatus = this.value;
+                        if (newStatus) {
+                            db.updateOrderStatus(orderId, newStatus);
+                            // Refresh page or update visually
+                            const badge = document.getElementById(`badge-${orderId}`);
+                            badge.textContent = newStatus;
+                            badge.className = `badge rounded-pill px-3 py-2 text-white ${newStatus === 'Delivered' ? 'bg-success' : (newStatus === 'Processing' ? 'bg-info' : 'bg-primary')}`;
+
+                            if (newStatus === 'Delivered') {
+                                this.parentElement.innerHTML = '<span class="text-secondary fw-medium"><i class="fas fa-check-circle text-success me-1"></i> Completed</span>';
+                            }
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

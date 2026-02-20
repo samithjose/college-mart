@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - College Mart</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body class="bg-light">
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="container mt-4 mb-5 position-relative z-index-2">
+        <div class="row">
+            <div class="col-md-8 mb-4" data-aos="fade-right" data-aos-delay="100">
+                <div class="card shadow-md border-0 rounded-4 bg-glass">
+                    <div class="card-header bg-transparent border-bottom-0 py-4">
+                        <h4 class="mb-0 fw-bold">Billing & Shipping Details</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="checkout-form">
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <label for="firstName" class="form-label">First name *</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="lastName" class="form-label">Last name *</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="address" class="form-label">Delivery Address *</label>
+                                    <input type="text" class="form-control" id="address"
+                                        placeholder="Hostel/Department, Room No." required>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="phone" class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <h4 class="mb-3">Payment Method</h4>
+
+                            <div class="my-3">
+                                <div class="form-check">
+                                    <input id="cod" name="paymentMethod" type="radio" class="form-check-input" checked
+                                        required value="cod">
+                                    <label class="form-check-label" for="cod">Cash on Delivery (COD)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input id="online" name="paymentMethod" type="radio" class="form-check-input"
+                                        required value="online">
+                                    <label class="form-check-label" for="online">Pay Online (Mock)</label>
+                                </div>
+                            </div>
+
+                            <div id="mock-payment-details" class="d-none bg-light p-3 border rounded mb-4">
+                                <p class="small text-muted mb-2"><i class="fas fa-info-circle"></i> This is a mock
+                                    payment gateway.</p>
+                                <div class="row gy-3">
+                                    <div class="col-md-6">
+                                        <label for="cc-name" class="form-label">Name on card</label>
+                                        <input type="text" class="form-control" id="cc-name">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="cc-number" class="form-label">Credit card number</label>
+                                        <input type="text" class="form-control" id="cc-number">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <button class="w-100 btn btn-primary btn-lg" type="submit" id="place-order-btn">Place
+                                Order</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-left" data-aos-delay="200">
+                <div class="card shadow-md border-0 sticky-top rounded-4 bg-glass" style="top: 80px;">
+                    <div
+                        class="card-header bg-transparent border-bottom-0 py-4 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold">Your Order</h5>
+                        <span class="badge bg-primary rounded-pill px-3 py-2" id="checkout-cart-count">0</span>
+                    </div>
+                    <ul class="list-group list-group-flush" id="checkout-items">
+                        <!-- Populated by JS -->
+                    </ul>
+                    <div class="card-footer bg-white border-0 py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><strong>Total:</strong></h5>
+                            <h4 class="mb-0 text-success fw-bold" id="checkout-total">$0.00</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4">
+                <div class="modal-body">
+                    <i class="fas fa-check-circle fa-5x text-success mb-4"></i>
+                    <h3>Order Placed Successfully!</h3>
+                    <p class="text-muted">Your order has been confirmed and is being processed by the respective
+                        sellers.</p>
+                    <a href="orders.html" class="btn btn-primary mt-3 w-100">View My Orders</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../../js/db.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ once: true, offset: 50 });
+            auth.requireAuth();
+
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            renderCheckoutSummary(cart);
+
+            const user = auth.getCurrentUser();
+            if (user) {
+                const nameParts = user.name.split(' ');
+                document.getElementById('firstName').value = nameParts[0] || '';
+                if (nameParts.length > 1) {
+                    document.getElementById('lastName').value = nameParts.slice(1).join(' ');
+                }
+            }
+
+            // Payment method toggle
+            document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const onlineDetails = document.getElementById('mock-payment-details');
+                    if (e.target.value === 'online') {
+                        onlineDetails.classList.remove('d-none');
+                        document.getElementById('cc-name').required = true;
+                        document.getElementById('cc-number').required = true;
+                    } else {
+                        onlineDetails.classList.add('d-none');
+                        document.getElementById('cc-name').required = false;
+                        document.getElementById('cc-number').required = false;
+                    }
+                });
+            });
+
+            document.getElementById('checkout-form').addEventListener('submit', handleCheckout);
+        });
+
+        function renderCheckoutSummary(cart) {
+            const container = document.getElementById('checkout-items');
+            container.innerHTML = '';
+
+            let totalItems = 0;
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                totalItems += item.quantity;
+                subtotal += (item.price * item.quantity);
+
+                const li = document.createElement('li');
+                li.className = 'list-group-item d-flex justify-content-between align-items-center lh-sm py-3 bg-transparent';
+                li.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <img src="${item.imageUrl || 'https://via.placeholder.com/40'}" class="img-fluid rounded-3 me-3" style="width: 40px; height: 40px; object-fit: cover;">
+                        <div>
+                            <h6 class="my-0 fw-bold">${item.name}</h6>
+                            <small class="text-muted text-truncate d-inline-block" style="max-width: 140px;">Qty: ${item.quantity}</small>
+                        </div>
+                    </div>
+                    <span class="fw-medium text-dark">$${(item.price * item.quantity).toFixed(2)}</span>
+                `;
+                container.appendChild(li);
+            });
+
+            const tax = subtotal * 0.05;
+            const total = subtotal + tax;
+
+            document.getElementById('checkout-cart-count').textContent = totalItems;
+            document.getElementById('checkout-total').textContent = `$${total.toFixed(2)}`;
+
+            const taxLi = document.createElement('li');
+            taxLi.className = 'list-group-item d-flex justify-content-between bg-transparent pt-3 mt-3 border-top';
+            taxLi.innerHTML = `
+                <div class="text-muted">
+                    <h6 class="my-0">Tax (5%)</h6>
+                </div>
+                <span class="text-muted">+$${tax.toFixed(2)}</span>
+            `;
+            container.appendChild(taxLi);
+        }
+
+        function handleCheckout(e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('place-order-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...';
+
+            const user = auth.getCurrentUser();
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart.length === 0) return;
+
+            let subtotal = 0;
+            cart.forEach(i => subtotal += (i.price * i.quantity));
+            const total = subtotal + (subtotal * 0.05);
+
+            const address = document.getElementById('address').value;
+            const phone = document.getElementById('phone').value;
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+            const orderData = {
+                customerId: user.id,
+                items: cart.map(item => ({
+                    productId: item.id,
+                    name: item.name,
+                    price: item.price,
+                    quantity: item.quantity,
+                    sellerId: item.sellerId
+                })),
+                total: total,
+                shippingAddress: address,
+                phone: phone,
+                paymentMethod: paymentMethod
+            };
+
+            // Simulate processing time
+            setTimeout(() => {
+                const newOrder = db.addOrder(orderData);
+
+                // Update product stock manually in mock DB
+                cart.forEach(item => {
+                    const product = db.getProductById(item.id);
+                    if (product) {
+                        const newStock = Math.max(0, product.stock - item.quantity);
+                        db.updateProduct(product.id, { stock: newStock });
+                    }
+                });
+
+                // Clear cart
+                localStorage.removeItem('cart');
+                localStorage.removeItem('cartTotal');
+
+                // Show success modal
+                const modal = new bootstrap.Modal(document.getElementById('successModal'));
+                modal.show();
+            }, 1500);
+        }
+    </script>
+</body>
+
+</html>

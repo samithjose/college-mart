@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Mart - Home</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animate on Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar Content injected dynamically -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Dynamic Background Elements -->
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-center position-relative overflow-hidden">
+        <div class="container position-relative z-index-2 py-5 my-5">
+            <h1 class="display-3 fw-bolder mb-4 hero-title" data-aos="fade-down" data-aos-duration="1000">Welcome
+                to<br><span class="text-gradient">College Mart</span></h1>
+            <p class="lead mb-5 hero-subtitle mx-auto" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"
+                style="max-width: 600px;">Experience a revolutionary digital marketplace built by students, for
+                students. Discover essentials and support campus creators.</p>
+            <div class="mt-4" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="400">
+                <a href="#college-store"
+                    class="btn btn-primary btn-lg rounded-pill px-5 py-3 me-sm-3 mb-3 mb-sm-0 shadow-lg btn-glow">College
+                    Store</a>
+                <a href="#entrepreneur-store"
+                    class="btn btn-outline-dark bg-white btn-lg rounded-pill px-5 py-3 shadow-lg btn-hover-lift">Student
+                    Creations</a>
+            </div>
+        </div>
+        <!-- Decorative subtle waves -->
+        <div class="custom-shape-divider-bottom-1708420000">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
+                preserveAspectRatio="none">
+                <path
+                    d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,115.8,188.94,103.15,237.12,92.65,283.47,74.74,321.39,56.44Z"
+                    class="shape-fill"></path>
+            </svg>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+        <!-- Featured Products section will be populated here -->
+        <div class="section-header text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-primary bg-opacity-10 text-primary mb-2 px-3 py-2 rounded-pill">Official Gear</span>
+            <h2 class="display-6 fw-bold" id="college-store">Featured College Store Items</h2>
+            <div class="separator mx-auto mt-3"></div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4 mb-5 pb-5" id="featured-college-products">
+            <!-- Products rendered via JS -->
+            <div class="col text-center">
+                <p class="text-muted">Loading products...</p>
+            </div>
+        </div>
+
+        <div class="section-header text-center mb-5 mt-5 pt-5" data-aos="fade-up">
+            <span class="badge bg-secondary bg-opacity-10 text-secondary mb-2 px-3 py-2 rounded-pill">Campus
+                Innovators</span>
+            <h2 class="display-6 fw-bold" id="entrepreneur-store">Discover Student Creations</h2>
+            <div class="separator mx-auto mt-3"></div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4" id="featured-student-products">
+            <!-- Products rendered via JS -->
+            <div class="col text-center">
+                <p class="text-muted">Loading products...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Content injected dynamically -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- App Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize AOS
+            AOS.init({
+                once: true,
+                offset: 50,
+                duration: 800,
+                easing: 'ease-out-cubic',
+            });
+
+            const products = db.getProducts().filter(p => p.stock > 0);
+
+            // College products (role = staff)
+            const collegeProducts = products.filter(p => {
+                const seller = db.getUserById(p.sellerId);
+                return seller && seller.role === 'staff';
+            }).slice(0, 4);
+
+            // Student products (role = entrepreneur)
+            const studentProducts = products.filter(p => {
+                const seller = db.getUserById(p.sellerId);
+                return seller && seller.role === 'entrepreneur';
+            }).slice(0, 4);
+
+            renderProductGrid('featured-college-products', collegeProducts, 'College Store');
+            renderProductGrid('featured-student-products', studentProducts, 'Student Made');
+        });
+
+        function renderProductGrid(elementId, products, badgeText) {
+            const grid = document.getElementById(elementId);
+            if (!grid) return;
+
+            grid.innerHTML = '';
+
+            if (products.length === 0) {
+                grid.innerHTML = '<div class="col text-center w-100"><p class="text-muted">No products available at the moment.</p></div>';
+                return;
+            }
+
+            products.forEach((product, index) => {
+                const badgeClass = badgeText === 'College Store' ? 'bg-primary' : 'bg-dark';
+                const delay = index * 100; // Staggered animation delay
+                const col = document.createElement('div');
+                col.className = 'col';
+                col.setAttribute('data-aos', 'fade-up');
+                col.setAttribute('data-aos-delay', delay.toString());
+
+                col.innerHTML = `
+                    <div class="card card-product border-0 shadow-hover h-100 rounded-4 overflow-hidden bg-glass">
+                        <div class="product-img-wrapper position-relative text-center p-4 bg-white">
+                            <img src="${product.imageUrl || 'https://via.placeholder.com/200'}" class="img-fluid product-img transition-transform" alt="${product.name}">
+                            <div class="product-overlay d-flex align-items-center justify-content-center">
+                                <button class="btn btn-light rounded-circle shadow-sm btn-icon" onclick="addToCartPreview(${product.id})" title="Add to Cart">
+                                    <i class="fas fa-shopping-bag text-primary"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body d-flex flex-column p-4">
+                            <span class="badge ${badgeClass} mb-3 align-self-start fw-normal rounded-pill px-3">${badgeText}</span>
+                            <h5 class="card-title fw-bold text-truncate mb-1">${product.name}</h5>
+                            <p class="text-muted small mb-3 description-truncate">${product.description || 'Premium quality product.'}</p>
+                            <div class="d-flex justify-content-between align-items-end mt-auto pt-2 border-top border-light">
+                                <div>
+                                    <span class="fs-6 text-muted text-decoration-line-through d-block mb-1">$${(product.price * 1.2).toFixed(2)}</span>
+                                    <span class="fs-4 fw-bolder text-gradient">$${product.price.toFixed(2)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(col);
+            });
+        }
+
+        function addToCartPreview(productId) {
+            if (!auth.isAuthenticated()) {
+                alert('Please login to add items to your cart.');
+                window.location.href = 'pages/login.html';
+                return;
+            }
+
+            const product = db.getProductById(productId);
+            if (!product) return;
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                if (existingItem.quantity < product.stock) {
+                    existingItem.quantity++;
+                    alert(`Added another ${product.name} to cart.`);
+                } else {
+                    alert('Not enough stock available.');
+                    return;
+                }
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    sellerId: product.sellerId,
+                    imageUrl: product.imageUrl,
+                    quantity: 1
+                });
+                alert(`${product.name} added to cart!`);
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount(); // from app.js
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Staff - College Mart</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animate on Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body class="bg-light">
+
+    <!-- Dynamic Background Elements -->
+    <div class="background-shapes">
+        <div class="shape shape-3" style="opacity: 0.1"></div>
+        <div class="shape shape-2" style="opacity: 0.1"></div>
+    </div>
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="container-fluid position-relative z-index-2">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse" data-aos="fade-right">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="fas fa-home me-2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="staff.html">
+                                <i class="fas fa-users-cog me-2"></i> Staff Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">
+                                <i class="fas fa-box me-2"></i> All Products
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="orders.html">
+                                <i class="fas fa-shopping-cart me-2"></i> All Orders
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+        </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4" data-aos="fade-up" data-aos-delay="100">
+            <div
+                class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
+                <h1 class="h2 fw-bold">Staff & Entrepreneur Approvals</h1>
+            </div>
+
+            <div id="alert-container"></div>
+
+            <div class="card shadow-md border-0 rounded-4 bg-glass mb-4">
+                <div class="card-body p-4">
+                    <ul class="nav nav-pills custom-tabs mb-4 pb-1 border-bottom" id="staffTabs" role="tablist">
+                        <li class="nav-item me-2" role="presentation">
+                            <button class="nav-link active rounded-pill px-4" id="pending-tab" data-bs-toggle="pill"
+                                data-bs-target="#pending" type="button" role="tab" aria-controls="pending"
+                                aria-selected="true">
+                                <i class="fas fa-clock me-2"></i>Pending Approvals <span
+                                    class="badge bg-warning text-dark ms-2 rounded-pill" id="pending-count">0</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link rounded-pill px-4" id="active-tab" data-bs-toggle="pill"
+                                data-bs-target="#active" type="button" role="tab" aria-controls="active"
+                                aria-selected="false">
+                                <i class="fas fa-check-circle me-2"></i>Active Accounts</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="myTabContent">
+                        <!-- Pending Tab -->
+                        <div class="tab-pane fade show active" id="pending" role="tabpanel"
+                            aria-labelledby="pending-tab">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="ps-3 border-0 rounded-start">Name</th>
+                                            <th class="border-0">Email</th>
+                                            <th class="border-0">Role Claim</th>
+                                            <th class="border-0 rounded-end text-center">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pending-table">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Active Tab -->
+                        <div class="tab-pane fade" id="active" role="tabpanel" aria-labelledby="active-tab">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="ps-3 border-0 rounded-start">Name</th>
+                                            <th class="border-0">Email</th>
+                                            <th class="border-0">Role</th>
+                                            <th class="border-0">Status</th>
+                                            <th class="border-0 rounded-end text-center">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="active-table">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../../js/db.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ once: true, offset: 50 });
+            auth.requireRole(['admin']);
+            loadUsers();
+        });
+
+        function loadUsers() {
+            const users = db.getUsers().filter(u => u.role !== 'admin' && u.role !== 'customer');
+            const pendingUsers = users.filter(u => u.status === 'pending');
+            const activeUsers = users.filter(u => u.status === 'active' || u.status === 'removed');
+
+            document.getElementById('pending-count').textContent = pendingUsers.length;
+
+            const pendingTable = document.getElementById('pending-table');
+            pendingTable.innerHTML = '';
+
+            if (pendingUsers.length === 0) {
+                pendingTable.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">No pending approvals.</td></tr>';
+            } else {
+                pendingUsers.forEach(user => {
+                    const roleBadge = user.role === 'staff' ? '<span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle rounded-pill px-3 py-2">College Staff</span>' : '<span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary-subtle rounded-pill px-3 py-2">Entrepreneur</span>';
+                    const tr = document.createElement('tr');
+                    tr.style.transition = "all 0.3s ease";
+                    tr.innerHTML = `
+                        <td class="ps-3 fw-medium">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-light rounded-circle p-2 me-3 text-secondary">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                ${user.name}
+                            </div>
+                        </td>
+                        <td class="text-muted">${user.email}</td>
+                        <td>${roleBadge}</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-success rounded-pill px-3 shadow-sm me-2 btn-hover-lift" onclick="updateStatus(${user.id}, 'active')"><i class="fas fa-check me-1"></i> Approve</button>
+                            <button class="btn btn-sm btn-outline-danger rounded-pill px-3 btn-hover-lift" onclick="updateStatus(${user.id}, 'rejected')"><i class="fas fa-times me-1"></i> Reject</button>
+                        </td>
+                    `;
+                    pendingTable.appendChild(tr);
+                });
+            }
+
+            const activeTable = document.getElementById('active-table');
+            activeTable.innerHTML = '';
+
+            if (activeUsers.length === 0) {
+                activeTable.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">No active staff accounts.</td></tr>';
+            } else {
+                activeUsers.forEach(user => {
+                    const roleBadge = user.role === 'staff' ? '<span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle rounded-pill px-3 py-1">College Staff</span>' : '<span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary-subtle rounded-pill px-3 py-1">Entrepreneur</span>';
+                    const statusBadge = user.status === 'active' ? '<span class="badge bg-success rounded-pill px-3 py-1">Active</span>' : '<span class="badge bg-danger rounded-pill px-3 py-1">Revoked</span>';
+
+                    const actionBtn = user.status === 'active'
+                        ? `<button class="btn btn-sm btn-outline-danger rounded-pill px-3 shadow-sm btn-hover-lift" onclick="updateStatus(${user.id}, 'removed')"><i class="fas fa-ban me-1"></i> Revoke Access</button>`
+                        : `<button class="btn btn-sm btn-outline-success rounded-pill px-3 shadow-sm btn-hover-lift" onclick="updateStatus(${user.id}, 'active')"><i class="fas fa-undo me-1"></i> Restore Access</button>`;
+
+                    const tr = document.createElement('tr');
+                    tr.style.transition = "all 0.3s ease";
+                    tr.innerHTML = `
+                        <td class="ps-3 fw-medium">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-light rounded-circle p-2 me-3 text-secondary">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                ${user.name}
+                            </div>
+                        </td>
+                        <td class="text-muted">${user.email}</td>
+                        <td>${roleBadge}</td>
+                        <td>${statusBadge}</td>
+                        <td class="text-center">${actionBtn}</td>
+                    `;
+                    activeTable.appendChild(tr);
+                });
+            }
+        }
+
+        function updateStatus(userId, newStatus) {
+            db.updateUser(userId, { status: newStatus });
+            showAlert(`User status updated to ${newStatus}.`, 'success');
+            loadUsers(); // Refresh tables
+        }
+
+        function showAlert(message, type) {
+            const container = document.getElementById('alert-container');
+            container.innerHTML = `
+                <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+            setTimeout(() => { container.innerHTML = ''; }, 3000);
+        }
+    </script>
+</body>
+
+</html>

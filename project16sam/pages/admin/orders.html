@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Orders - Admin</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animate on Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body class="bg-light">
+
+    <!-- Dynamic Background Elements -->
+    <div class="background-shapes">
+        <div class="shape shape-3" style="opacity: 0.1"></div>
+        <div class="shape shape-2" style="opacity: 0.1"></div>
+    </div>
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="container-fluid position-relative z-index-2">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse" data-aos="fade-right">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-home me-2"></i>
+                                Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="staff.html"><i class="fas fa-users-cog me-2"></i>
+                                Staff Management</a></li>
+                        <li class="nav-item"><a class="nav-link" href="products.html"><i class="fas fa-box me-2"></i>
+                                All Products</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="orders.html"><i
+                                    class="fas fa-shopping-cart me-2"></i> All Orders</a></li>
+                    </ul>
+                </div>
+        </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4" data-aos="fade-up" data-aos-delay="100">
+            <div
+                class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
+                <h1 class="h2 fw-bold">All System Orders</h1>
+            </div>
+
+            <div class="card shadow-md border-0 rounded-4 bg-glass mb-4">
+                <div class="card-body p-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3 border-0 rounded-start">Order ID</th>
+                                    <th class="border-0">Date</th>
+                                    <th class="border-0">Customer</th>
+                                    <th class="border-0">Total Amount</th>
+                                    <th class="border-0">Status</th>
+                                    <th class="border-0 rounded-end">Items</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../../js/db.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ once: true, offset: 50 });
+            auth.requireRole(['admin']);
+
+            const orders = db.getOrders();
+            // Sort by date DESC
+            orders.sort((a, b) => new Date(b.date) - new Date(a.date));
+            const tbody = document.getElementById('orders-table');
+
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">No orders found in the system.</td></tr>';
+            } else {
+                orders.forEach(order => {
+                    const customer = db.getUserById(order.customerId);
+                    const customerName = customer ? customer.name : 'Unknown';
+
+                    const statusClass = order.status === 'Pending' ? 'bg-warning text-dark' :
+                        (order.status === 'Delivered' ? 'bg-success' : 'bg-info');
+
+                    const itemsList = order.items.map(i => `<span class="badge bg-light text-dark border me-1 mb-1 fw-normal">${i.quantity}x ${i.name}</span>`).join('');
+
+                    const tr = document.createElement('tr');
+                    tr.style.transition = "all 0.3s ease";
+                    tr.innerHTML = `
+                        <td class="ps-3 fw-medium">#ORD-${order.id}</td>
+                        <td class="text-muted"><small>${new Date(order.date).toLocaleString()}</small></td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-light rounded-circle p-2 me-2 text-primary">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                ${customerName}
+                            </div>
+                        </td>
+                        <td class="text-primary fw-bold">$${order.total.toFixed(2)}</td>
+                        <td><span class="badge ${statusClass} rounded-pill px-3 py-2">${order.status}</span></td>
+                        <td>
+                            <div class="d-flex flex-wrap" style="max-width: 250px;">
+                                ${itemsList}
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
